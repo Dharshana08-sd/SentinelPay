@@ -1,0 +1,4 @@
+{% macro table(rows) %}<div class="scroll"><table>{% if rows %}<tr>{% for k in rows[0] %}<th>{{ k.replace('_',' ')|capitalize }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for v in r.values() %}<td>{% if v in ('SUCCESS','FAILED','HIGH','MEDIUM','LOW','OPEN','CONFIRMED','CLEARED','REVIEWING') %}<span class="tag {{ v }}">{{ v }}</span>{% else %}{{ '' if v is none else v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+{% else %}<tr><td>No records match yet.</td></tr>{% endif %}</table></div>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}

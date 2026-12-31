@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import csrf %}{% block body %}<h1>Customers</h1>
+<div class="bar"><form><input name="q" value="{{ request.args.q }}" placeholder="Search name, email, phone, city"><button>Search</button></form><button data-open="add">Add customer</button></div>
+{% macro form(id, action, c) %}<dialog id="{{ id }}"><form method="post">{{ csrf() }}<input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="id" value="{{ c.customer_id }}">
+<h2>{{ 'Add' if action=='add' else 'Edit' }} customer</h2><label>Full name<input name="full_name" maxlength="100" required value="{{ c.full_name }}"></label><label>Email<input type="email" name="email" required value="{{ c.email }}"></label>
+<label>Phone (10 digits)<input name="phone" pattern="\d{10}" required value="{{ c.phone }}"></label><label>City<input name="city" required value="{{ c.city }}"></label><button>Save customer</button> <button type="button" class="ghost" data-close>Cancel</button></form></dialog>{% endmacro %}
+{{ form('add','add',{}) }}
+<div class="panel scroll"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Actions</th></tr>{% for c in rows %}<tr><td><a href="{{ url_for('customer', cid=c.customer_id) }}">{{ c.full_name }}</a></td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.city }}</td>
+<td><button data-open="e{{ c.customer_id }}">Edit</button> <form method="post" data-confirm="Delete this customer?">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ c.customer_id }}"><button class="danger">Delete</button></form>{{ form('e'~c.customer_id,'edit',c) }}</td></tr>{% else %}<tr><td colspan="5">No customers found.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentinelPay</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+{% if session.admin_id %}<aside><b class="brand">◈ SentinelPay</b>
+{% for e,icon,label in [('dashboard','▦','Dashboard'),('customers','☺','Customers'),('accounts','▤','Accounts'),('transactions','⇄','Transactions'),('fraud','⚠','Fraud monitor'),('reports','◔','Reports')] %}
+<a href="{{ url_for(e) }}" class="{{ 'on' if request.endpoint==e }}">{{ icon }} {{ label }}</a>{% endfor %}
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ghost">Log out</button></form></aside>{% endif %}
+<main>{% for cat,m in get_flashed_messages(with_categories=true) %}<div class="toast {{ cat }}" role="status">{{ m }}</div>{% endfor %}
+{% if failure %}<div class="toast error">{{ failure }}</div>{% endif %}{% block body %}{% endblock %}</main>
+<div id="loading" hidden>Working…</div><script src="{{ url_for('static', filename='js/app.js') }}"></script>{% block js %}{% endblock %}</body></html>

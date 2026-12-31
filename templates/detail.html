@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block body %}<h1>{{ title }}</h1><div class="panel">{{ table([info]) }}</div>{% for k,v in sections.items() %}<div class="panel"><h2>{{ k }}</h2>{{ table(v) }}</div>{% endfor %}{% endblock %}

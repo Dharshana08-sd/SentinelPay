@@ -1,0 +1,333 @@
+
+:root {
+    --navy: #0c1f3f;
+    --blue: #1d4e89;
+    --bg: #f2f5f9;
+    --line: #dce3ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 14px/1.5 Manrope, Segoe UI, sans-serif;
+    background: var(--bg);
+    color: #17233a;
+    display: flex;
+    min-height: 100vh;
+}
+
+aside {
+    width: 220px;
+    background: var(--navy);
+    padding: 22px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.brand {
+    color: #fff;
+    font-size: 19px;
+    margin: 0 8px 20px;
+}
+
+aside a {
+    color: #c5d2ea;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+
+aside a:hover,
+aside a.on {
+    background: #fff;
+    color: var(--navy);
+}
+
+aside form {
+    margin-top: auto;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cards .panel {
+    margin: 0;
+    border-top: 3px solid var(--blue);
+}
+
+.cards strong {
+    display: block;
+    font-size: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.grid .panel {
+    margin: 0;
+    min-width: 0;
+}
+
+.chart {
+    position: relative;
+    height: 240px;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: #f6f9fd;
+}
+
+input,
+select {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #bcc8da;
+    border-radius: 6px;
+    max-width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+label input {
+    display: block;
+    width: 100%;
+}
+
+button,
+.btn {
+    font: inherit;
+    font-weight: 600;
+    background: var(--blue);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+.ghost {
+    background: #e5ebf4;
+    color: var(--navy);
+}
+
+.danger {
+    background: #b4322c;
+}
+
+/* Table action forms */
+td form {
+    display: inline-flex;
+}
+
+/* Search bar */
+.bar,
+.bar form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.bar {
+    margin-bottom: 14px;
+}
+
+td .bar {
+    margin: 0;
+}
+
+.toast {
+    padding: 11px 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    background: #dff3e6;
+    color: #14603a;
+}
+
+.toast.error {
+    background: #fbe3e1;
+    color: #8c211c;
+}
+
+.tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #e5ebf4;
+}
+
+.SUCCESS,
+.CLEARED {
+    background: #dff3e6;
+}
+
+.FAILED,
+.HIGH,
+.CONFIRMED {
+    background: #fbe3e1;
+}
+
+.MEDIUM,
+.OPEN {
+    background: #fdf0cd;
+}
+
+/* Customer Add/Edit Dialog */
+dialog {
+    border: 0;
+    border-radius: 10px;
+    padding: 25px;
+    width: min(550px, 92vw);
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background: #0c1f3f99;
+}
+
+/* Keep popup form fields vertically arranged */
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+dialog form label {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+dialog form label input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+dialog form button {
+    width: auto;
+    align-self: flex-start;
+}
+
+/* Login */
+.login {
+    margin: auto;
+    width: min(380px, 100%);
+}
+
+.login button {
+    width: 100%;
+}
+
+body:has(.login) {
+    background: var(--navy);
+}
+
+#loading {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+#loading[hidden] {
+    display: none;
+}
+
+/* Responsive layout */
+@media (max-width: 760px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        width: 100%;
+    }
+
+    main {
+        padding: 14px;
+    }
+
+    dialog {
+        width: 94vw;
+        padding: 18px;
+    }
+}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block body %}<h1>Dashboard</h1>
+<div class="cards">{% for k,v in cards %}<div class="panel"><small>{{ k }}</small><strong>{{ v }}</strong></div>{% endfor %}</div>
+<div class="grid">{% for id,t in [('monthly','Transactions per month'),('split','Deposits vs withdrawals'),('trend','Daily amount trend'),('risk','Alerts by risk')] %}<div class="panel"><h2>{{ t }}</h2><div class="chart"><canvas id="{{ id }}"></canvas></div></div>{% endfor %}</div>
+<div class="panel"><h2>Recent transactions</h2>{{ table(recent) }}</div><div class="panel"><h2>Recent fraud alerts</h2>{{ table(alerts) }}</div>{% endblock %}
+{% block js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script>
+const data={{ charts|tojson }}, kinds={monthly:'bar',split:'pie',trend:'line',risk:'doughnut'};
+for(const id in kinds) new Chart(document.getElementById(id),{type:kinds[id],data:{labels:data[id].labels,datasets:[{label:id==='monthly'?'Count':'Value',data:data[id].data,borderColor:'#1d4e89',backgroundColor:['pie','doughnut'].includes(kinds[id])?['#1d4e89','#e0a21b','#c2413b']:'#1d4e89'}]},options:{maintainAspectRatio:false}});
+</script>{% endblock %}

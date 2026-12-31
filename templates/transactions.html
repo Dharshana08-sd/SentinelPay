@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "macros.html" import table, csrf %}{% block body %}<h1>Transactions</h1>
+<form method="post" class="panel bar">{{ csrf() }}<select name="type" id="type"><option>DEPOSIT</option><option>WITHDRAWAL</option><option>TRANSFER</option></select>
+{% for n,l in [('src','From account'),('dst','To account')] %}<select name="{{ n }}" id="{{ n }}" required><option value="">{{ l }}…</option>{% for a in accounts %}<option value="{{ a.account_no }}">{{ a.account_no }} (₹{{ a.balance }}){{ ' inactive' if a.status=='INACTIVE' }}</option>{% endfor %}</select>{% endfor %}
+<input type="number" step="0.01" min="0.01" name="amount" placeholder="Amount" required><input name="remarks" placeholder="Remarks" maxlength="150"><button>Submit transaction</button></form>
+<form class="bar"><input name="q" value="{{ request.args.q }}" placeholder="ID, customer or account">
+<select name="type"><option value="">All types</option>{% for o in ['DEPOSIT','WITHDRAWAL','TRANSFER'] %}<option {{ 'selected' if o==request.args.type }}>{{ o }}</option>{% endfor %}</select>
+<select name="status"><option value="">All statuses</option>{% for o in ['SUCCESS','FAILED'] %}<option {{ 'selected' if o==request.args.status }}>{{ o }}</option>{% endfor %}</select>
+<input type="date" name="from" value="{{ request.args['from'] }}"><input type="date" name="to" value="{{ request.args.to }}"><button>Filter</button>
+<a class="btn" href="{{ url_for('export', key='history', **request.args) }}">Export CSV</a></form>
+<div class="panel">{{ table(rows) }}</div>{% endblock %}
